@@ -45,6 +45,8 @@ inflector.pluralize("dog") # => "dogziches"
 
 `Dry::Inflector` was going a similar path then `Flexus` and `Inflecto` has merged into it.
 
+`Dry::Inflector` has a focus on immutability. So, if you need a different set of customizations, just fire another `Dry::Inflector` instance with the need customizations.
+
 `Dry::Inflector` is part of `dry-rb`. **[dry-rb](http://dry-rb.org/)** is a vibrant and well maintained ecosystem.
 
 Your current code should probably work out of the box by just firing a `Dry::Inflecto` instance and call the methods you are already used to.
