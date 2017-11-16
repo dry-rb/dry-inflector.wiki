@@ -1,8 +1,6 @@
-# Migrating from Inflecto/Flexus to Dry::Inflector
+# Migrating from Inflecto or Flexus to Dry::Inflector
 
-`Dry::Inflector` is the successor of the `Inflecto` and `Flexus` gem.
-
-If you're still using `Inflecto` or `Flexus` you should probably benefit migrating your code to `Dry::Inflector`. It's an easy change.
+## Inflecto
 
 Inflecto provided several class methods like `#camelize`, `#pluralize` and so on.
 
@@ -24,11 +22,13 @@ Inflecto.pluralize("dog") # => "dogzishes"
 
 But this could be a source of bugs.
 
-What happens if you require a library that customizes the behaviour of Inflecto?
+What happens if you require an external library that customizes the behavior of Inflecto?
 
-Suddenly all your application begin to misbehave.
+Suddenly all your application begin to misbehave because these customizations are global and will apply to all of your running code.
 
-`Flexus` is a fork of `Inflecto` that has some improvements and speed optimizations.
+## Flexus
+
+All the unreleased code added to Inflecto since its last release (0.2.0 at 2013-01-22) was recently released as a new gem named `Flexus`.
 
 Flexus provided a way to have a per instance configuration. So, each part or library you use can have its own flexus instance. Customizations applied to one of them are not applied to the others.
 
@@ -43,13 +43,15 @@ Flexus.pluralize("dog") # => "dogs"
 inflector.pluralize("dog") # => "dogziches"
 ```
 
-`Dry::Inflector` was going a similar path then `Flexus` and `Inflecto` has merged into it.
+## Dry::Inflector
 
-`Dry::Inflector` has a focus on immutability. So, if you need a different set of customizations, just fire another `Dry::Inflector` instance with the need customizations.
+`Dry::Inflector` was going a similar path of `Flexus`. The teams from both projects decided to join together under `Dry::Inflector`.
 
 `Dry::Inflector` is part of `dry-rb`. **[dry-rb](http://dry-rb.org/)** is a vibrant and well maintained ecosystem.
 
-Your current code should probably work out of the box by just firing a `Dry::Inflecto` instance and call the methods you are already used to.
+If you're still using `Inflecto` or `Flexus` you should probably benefit migrating your code to `Dry::Inflector`. It's an easy change.
+
+Your current code should probably work out of the box by just firing up a `Dry::Inflector` instance and call the methods you are already used to.
 
 ```ruby
 require "dry/inflector"
@@ -63,6 +65,8 @@ inflector.camelize("dry/inflector") # => "Dry::Inflector"
 inflector.classify("books")         # => "Book"
 inflector.tableize("Book")          # => "books"
 ```
+
+`Dry::Inflector` has an an even stronger focus on immutability than Flexus. So, if you need a different set of customizations, just fire another `Dry::Inflector` instance with the desired customizations.
 
 See more at: https://github.com/dry-rb/dry-inflector#usage
 
